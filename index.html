@@ -1,0 +1,3004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+<meta name="theme-color" content="#040d0c">
+<title>For Hoor — Happy New Year 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Amiri:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   MOONLIT EMERALD SANCTUARY — for Hoor, from Hassnain
+   ============================================================ */
+
+:root{
+  --obsidian:#040d0c;
+  --emerald-deep:#0a211f;
+  --emerald:#112b29;
+  --ivory:#f8f4ea;
+  --gold:#e8c87d;
+  --gold-soft:rgba(232,200,125,.65);
+  --aqua:#8dd5cf;
+  --blush:#f0c4c0;
+  --card:rgba(255,255,255,.045);
+  --hairline:rgba(232,200,125,.22);
+  --shadow:0 14px 44px rgba(0,0,0,.42);
+}
+
+*,*::before,*::after{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  overflow-x:hidden;
+  background:var(--obsidian);
+}
+
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  color:var(--ivory);
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  background:
+    radial-gradient(130% 90% at 50% -10%, #123330 0%, #0a211f 34%, #061413 62%, #040d0c 100%);
+}
+
+/* ---------- Global canvas sky ---------- */
+#sky{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  display:block;
+}
+
+/* ---------- Phone frame ---------- */
+.phone{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:430px;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(232,200,125,.07), transparent 58%),
+    radial-gradient(100% 60% at 50% 110%, rgba(141,213,207,.06), transparent 60%);
+}
+
+@media (min-width:540px){
+  .phone{
+    height:min(890px,94vh);
+    height:min(890px,94dvh);
+    border-radius:36px;
+    border:1px solid rgba(232,200,125,.22);
+    box-shadow:
+      0 44px 130px rgba(0,0,0,.72),
+      0 0 0 1px rgba(232,200,125,.07),
+      inset 0 0 100px rgba(0,0,0,.55);
+  }
+}
+
+/* ---------- Lattice watermark ---------- */
+.lattice{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+  opacity:.075;
+  -webkit-mask-image:radial-gradient(115% 85% at 50% 50%, transparent 28%, #000 100%);
+  mask-image:radial-gradient(115% 85% at 50% 50%, transparent 28%, #000 100%);
+}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:absolute;
+  top:0; left:0; right:0;
+  z-index:40;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 10px;
+  background:linear-gradient(180deg, rgba(4,13,12,.92) 0%, rgba(4,13,12,.55) 55%, rgba(4,13,12,0) 100%);
+  pointer-events:none;
+}
+.topbar > *{ pointer-events:auto; }
+
+.icon-btn{
+  flex:0 0 auto;
+  width:48px;
+  height:48px;
+  min-height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  border:1px solid rgba(232,200,125,.22);
+  background:rgba(255,255,255,.055);
+  color:var(--gold);
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:transform .22s cubic-bezier(.2,.7,.2,1), background .3s, border-color .3s, opacity .35s;
+}
+.icon-btn:active{ transform:scale(.9); background:rgba(232,200,125,.14); }
+.icon-btn:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+
+#backBtn{
+  opacity:0;
+  pointer-events:none;
+  transform:translateX(-6px);
+  transition:opacity .4s ease, transform .4s ease, background .3s;
+}
+#backBtn.on{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateX(0);
+}
+
+#muteBtn .ico-off{ display:none; }
+#muteBtn.muted .ico-on{ display:none; }
+#muteBtn.muted .ico-off{ display:block; }
+
+.progress-wrap{
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-width:0;
+}
+.progress-label{
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:rgba(248,244,234,.48);
+  font-weight:500;
+  padding-left:2px;
+}
+.progress-track{
+  height:2px;
+  border-radius:2px;
+  background:rgba(232,200,125,.14);
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:14.28%;
+  border-radius:2px;
+  background:linear-gradient(90deg, rgba(232,200,125,.35), var(--gold));
+  box-shadow:0 0 12px rgba(232,200,125,.75);
+  transition:width .65s cubic-bezier(.2,.7,.2,1);
+}
+
+/* ---------- Stages ---------- */
+.stage{
+  position:absolute;
+  inset:0;
+  z-index:10;
+  padding:calc(env(safe-area-inset-top,0px) + 70px) 22px calc(env(safe-area-inset-bottom,0px) + 30px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(20px);
+  filter:blur(9px);
+  pointer-events:none;
+  transition:
+    opacity .6s ease,
+    transform .62s cubic-bezier(.2,.7,.2,1),
+    filter .6s ease,
+    visibility .6s;
+  scrollbar-width:none;
+}
+.stage::-webkit-scrollbar{ display:none; }
+
+.stage.active{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+  filter:blur(0);
+  pointer-events:auto;
+}
+
+.stage-inner{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  min-height:100%;
+  width:100%;
+}
+.stage-inner > *:first-child{ margin-top:auto; }
+.stage-inner > *:last-child{ margin-bottom:auto; }
+
+.center{ align-items:center; text-align:center; }
+
+/* ---------- Typography ---------- */
+.eyebrow{
+  margin:0;
+  font-size:10.5px;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:rgba(232,200,125,.78);
+  font-weight:500;
+}
+
+.title{
+  margin:0;
+  font-family:'Marcellus',serif;
+  font-weight:400;
+  font-size:clamp(24px,7.6vw,32px);
+  line-height:1.16;
+  letter-spacing:.01em;
+  color:var(--ivory);
+}
+
+.script{
+  margin:0;
+  font-family:'Great Vibes',cursive;
+  font-weight:400;
+  font-size:clamp(46px,15vw,64px);
+  line-height:1.02;
+  color:var(--gold);
+  text-shadow:0 0 26px rgba(232,200,125,.42), 0 0 64px rgba(232,200,125,.18);
+}
+
+.poetic{
+  margin:0;
+  font-family:'Amiri',serif;
+  font-style:italic;
+  font-size:clamp(15px,4.3vw,17px);
+  line-height:1.75;
+  color:rgba(248,244,234,.74);
+}
+
+.body-text{
+  margin:0;
+  font-size:14.5px;
+  line-height:1.78;
+  color:rgba(248,244,234,.82);
+  font-weight:300;
+}
+
+.body-text strong{
+  font-weight:600;
+  color:var(--gold);
+}
+
+.urdu{
+  font-family:'Amiri',serif;
+  font-style:italic;
+  color:var(--blush);
+  font-size:15.5px;
+  line-height:1.8;
+}
+
+/* ---------- Cards ---------- */
+.card{
+  position:relative;
+  width:100%;
+  padding:20px 18px;
+  border-radius:20px;
+  border:1px solid var(--hairline);
+  background:var(--card);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.07);
+  overflow:hidden;
+  text-align:left;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(120% 65% at 50% 0%, rgba(232,200,125,.11), transparent 70%);
+}
+.card > *{ position:relative; z-index:1; }
+
+.card + .card{ margin-top:12px; }
+
+.card-glow{
+  box-shadow:
+    0 0 0 1px rgba(232,200,125,.35),
+    0 0 34px rgba(232,200,125,.16),
+    var(--shadow),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  transition:box-shadow .6s ease;
+}
+
+/* ---------- CTA buttons ---------- */
+.cta{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  min-height:52px;
+  padding:14px 26px;
+  border:0;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:600;
+  font-size:13.5px;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:#0a211f;
+  background:linear-gradient(135deg,#f2dfae 0%,#e8c87d 45%,#c9a55a 100%);
+  box-shadow:
+    0 12px 34px rgba(232,200,125,.26),
+    inset 0 1px 0 rgba(255,255,255,.55);
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:transform .2s cubic-bezier(.2,.7,.2,1), box-shadow .3s, opacity .45s ease;
+}
+.cta:active{
+  transform:scale(.968);
+  box-shadow:0 6px 18px rgba(232,200,125,.3), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.cta:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+.cta.hold{
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(12px);
+  box-shadow:none;
+}
+.cta.hold.show{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+  box-shadow:0 12px 34px rgba(232,200,125,.26), inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+.cta.ghost{
+  color:var(--gold);
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(232,200,125,.34);
+  box-shadow:none;
+  font-weight:500;
+}
+.cta.ghost:active{ background:rgba(232,200,125,.12); }
+
+/* ============================================================
+   STAGE 1 — THE MOONLIT ARCHWAY
+   ============================================================ */
+.arch-wrap{
+  position:relative;
+  width:min(64vw,238px);
+  aspect-ratio:240/330;
+  margin:0 auto;
+  flex:0 0 auto;
+}
+
+.arch-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  filter:drop-shadow(0 0 22px rgba(232,200,125,.16));
+}
+
+.seal{
+  position:absolute;
+  left:50%;
+  top:56%;
+  width:40%;
+  aspect-ratio:1/1;
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 40%, rgba(232,200,125,.16), rgba(232,200,125,.02) 65%, transparent 78%);
+  cursor:pointer;
+  border:0;
+  padding:0;
+  touch-action:manipulation;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.seal:active{ transform:translate(-50%,-50%) scale(.94); }
+.seal.pulse{ animation:sealPulse 1.1s ease-out; }
+
+@keyframes sealPulse{
+  0%{ transform:translate(-50%,-50%) scale(1); filter:brightness(1); }
+  35%{ transform:translate(-50%,-50%) scale(1.16); filter:brightness(1.9); }
+  100%{ transform:translate(-50%,-50%) scale(1); filter:brightness(1); }
+}
+
+.seal-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.seal-ring{
+  fill:none;
+  stroke:url(#goldLine);
+  stroke-width:1.1;
+  opacity:.75;
+}
+.seal-star{
+  fill:none;
+  stroke:url(#goldLine);
+  stroke-width:1.4;
+  opacity:.85;
+  transform-origin:60px 60px;
+  animation:starSpin 26s linear infinite;
+}
+@keyframes starSpin{
+  from{ transform:rotate(0deg); }
+  to{ transform:rotate(360deg); }
+}
+
+.seal-letter{
+  position:relative;
+  z-index:2;
+  font-family:'Marcellus',serif;
+  font-size:clamp(22px,7.6vw,30px);
+  color:var(--gold);
+  text-shadow:0 0 18px rgba(232,200,125,.75);
+  line-height:1;
+  padding-bottom:2px;
+}
+
+/* ============================================================
+   STAGE 2 — THE PLOT TWIST
+   ============================================================ */
+.walls{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  width:100%;
+}
+
+.wall{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:100%;
+  min-height:60px;
+  padding:14px 16px;
+  border-radius:16px;
+  border:1px solid rgba(232,200,125,.16);
+  background:rgba(255,255,255,.035);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  text-align:left;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:
+    border-color .55s ease,
+    background .55s ease,
+    box-shadow .55s ease,
+    transform .22s cubic-bezier(.2,.7,.2,1);
+  overflow:hidden;
+}
+.wall:active{ transform:scale(.985); }
+
+.wall-icon{
+  flex:0 0 auto;
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  border:1px solid rgba(232,200,125,.28);
+  background:rgba(232,200,125,.06);
+  color:rgba(232,200,125,.72);
+  transition:background .55s ease, color .55s ease, box-shadow .55s ease, border-color .55s ease;
+}
+.wall-icon svg{ width:15px; height:15px; display:block; }
+
+.wall-text{
+  flex:1 1 auto;
+  font-size:13.5px;
+  line-height:1.55;
+  color:rgba(248,244,234,.34);
+  font-weight:300;
+  filter:blur(2.6px);
+  transition:color .55s ease, filter .55s ease;
+}
+.wall-text b{
+  display:block;
+  font-weight:600;
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:rgba(232,200,125,.5);
+  margin-bottom:3px;
+  transition:color .55s ease;
+}
+
+.wall.open{
+  border-color:rgba(232,200,125,.52);
+  background:rgba(232,200,125,.075);
+  box-shadow:
+    0 0 28px rgba(232,200,125,.16),
+    inset 0 1px 0 rgba(255,255,255,.09);
+}
+.wall.open .wall-icon{
+  background:rgba(232,200,125,.9);
+  border-color:rgba(232,200,125,.9);
+  color:#0a211f;
+  box-shadow:0 0 20px rgba(232,200,125,.6);
+}
+.wall.open .wall-text{
+  color:rgba(248,244,234,.92);
+  filter:blur(0);
+}
+.wall.open .wall-text b{ color:var(--gold); }
+
+/* Reveal helper */
+.reveal{
+  width:100%;
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transform:translateY(14px);
+  transition:
+    max-height .85s cubic-bezier(.2,.7,.2,1),
+    opacity .65s ease,
+    transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.show{
+  max-height:1400px;
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ============================================================
+   STAGE 3 — THE DEEP SWAN LAKE
+   ============================================================ */
+.lake-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:320/200;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(232,200,125,.22);
+  box-shadow:var(--shadow), inset 0 0 60px rgba(0,0,0,.4);
+  cursor:pointer;
+  touch-action:manipulation;
+  background:#061a19;
+}
+.lake-frame:active{ transform:scale(.99); }
+
+.lake-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.swan-glide{
+  animation:swanGlide 24s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes swanGlide{
+  0%{ transform:translateX(-76px); }
+  50%{ transform:translateX(62px); }
+  100%{ transform:translateX(-76px); }
+}
+
+.swan-bob{
+  animation:swanBob 4.2s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes swanBob{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-2.6px); }
+}
+
+.moon-reflect{
+  animation:moonPulse 5.5s ease-in-out infinite;
+}
+@keyframes moonPulse{
+  0%,100%{ opacity:.6; }
+  50%{ opacity:.95; }
+}
+
+.water-shimmer{
+  animation:shimmerMove 9s ease-in-out infinite;
+}
+@keyframes shimmerMove{
+  0%,100%{ opacity:.16; transform:translateX(-8px); }
+  50%{ opacity:.42; transform:translateX(8px); }
+}
+
+.mist-a{
+  animation:mistDrift 22s ease-in-out infinite;
+  will-change:transform;
+}
+.mist-b{
+  animation:mistDrift 30s ease-in-out infinite reverse;
+  will-change:transform;
+}
+@keyframes mistDrift{
+  0%{ transform:translateX(-22px); }
+  50%{ transform:translateX(24px); }
+  100%{ transform:translateX(-22px); }
+}
+
+.lake-hint{
+  position:absolute;
+  left:50%;
+  bottom:10px;
+  transform:translateX(-50%);
+  padding:7px 15px;
+  border-radius:999px;
+  border:1px solid rgba(232,200,125,.3);
+  background:rgba(4,13,12,.62);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(232,200,125,.86);
+  white-space:nowrap;
+  pointer-events:none;
+  animation:hintPulse 2.6s ease-in-out infinite;
+}
+@keyframes hintPulse{
+  0%,100%{ opacity:.55; }
+  50%{ opacity:1; }
+}
+
+/* ============================================================
+   STAGE 4 — THE CROWN JEWEL
+   ============================================================ */
+.radiant-head{
+  position:relative;
+  width:100%;
+  padding:22px 18px 18px;
+  border-radius:20px;
+  border:1px solid rgba(232,200,125,.26);
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(232,200,125,.13), transparent 62%),
+    rgba(255,255,255,.04);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.08);
+  text-align:center;
+  overflow:hidden;
+}
+.radiant-head::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(70% 45% at 50% 0%, rgba(232,200,125,.22), transparent 72%);
+}
+
+.radiant-svg{
+  width:74px;
+  height:74px;
+  margin:0 auto 10px;
+  display:block;
+  filter:drop-shadow(0 0 16px rgba(232,200,125,.45));
+}
+.radiant-rays{
+  transform-origin:50px 50px;
+  animation:raySpin 44s linear infinite;
+}
+@keyframes raySpin{
+  from{ transform:rotate(0deg); }
+  to{ transform:rotate(360deg); }
+}
+
+/* Jewel cards */
+.jewels{
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+  width:100%;
+}
+
+.jewel{
+  position:relative;
+  width:100%;
+  padding:16px;
+  border-radius:18px;
+  border:1px solid rgba(232,200,125,.18);
+  background:rgba(255,255,255,.04);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  text-align:left;
+  cursor:pointer;
+  touch-action:manipulation;
+  overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:
+    border-color .6s ease,
+    background .6s ease,
+    box-shadow .6s ease,
+    transform .22s cubic-bezier(.2,.7,.2,1);
+}
+.jewel:active{ transform:scale(.987); }
+
+.jewel.open{
+  border-color:rgba(232,200,125,.55);
+  background:rgba(232,200,125,.06);
+  box-shadow:
+    0 0 32px rgba(232,200,125,.16),
+    inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+.jewel-head{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.jewel-glyph{
+  flex:0 0 auto;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  border:1px solid rgba(232,200,125,.32);
+  background:rgba(232,200,125,.07);
+  color:var(--gold);
+  font-size:15px;
+  line-height:1;
+  transition:background .6s ease, box-shadow .6s ease, color .6s ease;
+}
+.jewel.open .jewel-glyph{
+  background:rgba(232,200,125,.92);
+  color:#0a211f;
+  box-shadow:0 0 22px rgba(232,200,125,.62);
+}
+
+.jewel-title{
+  flex:1 1 auto;
+  font-family:'Marcellus',serif;
+  font-size:14.5px;
+  line-height:1.35;
+  color:rgba(248,244,234,.86);
+  letter-spacing:.01em;
+}
+
+.jewel-plus{
+  flex:0 0 auto;
+  width:26px;
+  height:26px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  border:1px solid rgba(232,200,125,.3);
+  color:var(--gold);
+  font-size:15px;
+  line-height:1;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1), background .55s ease;
+}
+.jewel.open .jewel-plus{
+  transform:rotate(135deg);
+  background:rgba(232,200,125,.16);
+}
+
+.jewel-body{
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transition:
+    max-height .8s cubic-bezier(.2,.7,.2,1),
+    opacity .6s ease,
+    margin-top .6s ease;
+  margin-top:0;
+}
+.jewel.open .jewel-body{
+  max-height:520px;
+  opacity:1;
+  margin-top:13px;
+}
+.jewel-body p{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.78;
+  color:rgba(248,244,234,.8);
+  font-weight:300;
+}
+.jewel-body p + p{ margin-top:10px; }
+.jewel-body .urdu{ font-size:14.5px; }
+
+/* ============================================================
+   STAGE 5 — UNSHAKEN & MINE
+   ============================================================ */
+.medallions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+  width:100%;
+}
+
+.medallion{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:9px;
+  padding:16px 11px 15px;
+  border-radius:20px;
+  border:1px solid rgba(232,200,125,.18);
+  background:
+    radial-gradient(100% 80% at 50% 0%, rgba(232,200,125,.07), transparent 65%),
+    rgba(255,255,255,.04);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  text-align:center;
+  cursor:pointer;
+  touch-action:manipulation;
+  overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:
+    border-color .6s ease,
+    box-shadow .6s ease,
+    transform .22s cubic-bezier(.2,.7,.2,1);
+}
+.medallion:active{ transform:scale(.975); }
+
+.medallion.open{
+  border-color:rgba(232,200,125,.6);
+  box-shadow:
+    0 0 34px rgba(232,200,125,.2),
+    inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+.med-ring{
+  position:relative;
+  width:58px;
+  height:58px;
+  display:grid;
+  place-items:center;
+}
+.med-ring svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.med-ring .ring-a{
+  fill:none;
+  stroke:rgba(232,200,125,.42);
+  stroke-width:1;
+  transition:stroke .6s ease;
+}
+.med-ring .ring-b{
+  fill:none;
+  stroke:rgba(232,200,125,.2);
+  stroke-width:1;
+  stroke-dasharray:3 4;
+  transform-origin:50% 50%;
+  animation:raySpin 30s linear infinite;
+}
+.medallion.open .med-ring .ring-a{ stroke:var(--gold); }
+.medallion.open .med-ring .ring-b{ stroke:rgba(232,200,125,.55); }
+
+.med-icon{
+  position:relative;
+  z-index:2;
+  font-size:22px;
+  color:var(--gold);
+  line-height:1;
+  text-shadow:0 0 18px rgba(232,200,125,.55);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1), text-shadow .6s ease;
+}
+.medallion.open .med-icon{
+  transform:scale(1.14);
+  text-shadow:0 0 26px rgba(232,200,125,.95);
+}
+
+.med-name{
+  margin:0;
+  font-family:'Marcellus',serif;
+  font-size:13px;
+  letter-spacing:.05em;
+  color:rgba(248,244,234,.88);
+  line-height:1.3;
+}
+
+.med-meter{
+  width:100%;
+  height:4px;
+  border-radius:4px;
+  background:rgba(232,200,125,.13);
+  overflow:hidden;
+}
+.med-fill{
+  height:100%;
+  width:0%;
+  border-radius:4px;
+  background:linear-gradient(90deg, rgba(141,213,207,.6), var(--gold));
+  box-shadow:0 0 12px rgba(232,200,125,.7);
+  transition:width 1.1s cubic-bezier(.2,.7,.2,1);
+}
+
+.med-tag{
+  font-size:9.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(232,200,125,.5);
+  font-weight:500;
+  transition:color .6s ease;
+}
+.medallion.open .med-tag{ color:var(--gold); }
+
+.med-body{
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transition:max-height .8s cubic-bezier(.2,.7,.2,1), opacity .6s ease, margin-top .6s ease;
+  margin-top:0;
+}
+.medallion.open .med-body{
+  max-height:460px;
+  opacity:1;
+  margin-top:8px;
+}
+.med-body p{
+  margin:0;
+  font-size:12.2px;
+  line-height:1.72;
+  color:rgba(248,244,234,.78);
+  font-weight:300;
+  text-align:left;
+}
+.med-body .urdu{ font-size:13px; }
+
+/* ============================================================
+   STAGE 6 — A LITTLE EXTRA BUTTER
+   ============================================================ */
+.seals-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  width:100%;
+}
+
+.seal-btn{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  min-height:96px;
+  padding:13px 6px 11px;
+  border-radius:16px;
+  border:1px solid rgba(232,200,125,.2);
+  background:
+    radial-gradient(100% 80% at 50% 0%, rgba(232,200,125,.08), transparent 70%),
+    rgba(255,255,255,.038);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:
+    border-color .6s ease,
+    box-shadow .6s ease,
+    transform .22s cubic-bezier(.2,.7,.2,1),
+    background .6s ease;
+}
+.seal-btn:active{ transform:scale(.95); }
+
+.seal-btn.opened{
+  border-color:rgba(232,200,125,.6);
+  background:
+    radial-gradient(100% 80% at 50% 0%, rgba(232,200,125,.2), transparent 70%),
+    rgba(232,200,125,.07);
+  box-shadow:0 0 28px rgba(232,200,125,.22), inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+.seal-btn svg{
+  width:38px;
+  height:38px;
+  display:block;
+  overflow:visible;
+}
+.seal-btn .wax{
+  fill:rgba(232,200,125,.14);
+  stroke:rgba(232,200,125,.55);
+  stroke-width:1.2;
+  transition:fill .6s ease, stroke .6s ease;
+}
+.seal-btn .wax-star{
+  fill:none;
+  stroke:rgba(232,200,125,.7);
+  stroke-width:1.2;
+  transition:stroke .6s ease;
+  transform-origin:20px 20px;
+}
+.seal-btn.opened .wax{
+  fill:rgba(232,200,125,.9);
+  stroke:#f2dfae;
+  filter:drop-shadow(0 0 12px rgba(232,200,125,.9));
+}
+.seal-btn.opened .wax-star{
+  stroke:#0a211f;
+}
+
+.seal-cap{
+  font-size:9.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(232,200,125,.6);
+  font-weight:500;
+  transition:color .6s ease;
+}
+.seal-btn.opened .seal-cap{ color:var(--gold); }
+
+.note-card{
+  width:100%;
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transition:max-height .8s cubic-bezier(.2,.7,.2,1), opacity .6s ease;
+}
+.note-card.show{
+  max-height:520px;
+  opacity:1;
+}
+.note-card .card{
+  animation:notePop .55s cubic-bezier(.2,.7,.2,1);
+}
+@keyframes notePop{
+  from{ transform:translateY(10px) scale(.985); opacity:0; }
+  to{ transform:translateY(0) scale(1); opacity:1; }
+}
+
+.note-title{
+  margin:0 0 9px;
+  font-family:'Marcellus',serif;
+  font-size:14px;
+  letter-spacing:.04em;
+  color:var(--gold);
+}
+.note-text{
+  margin:0;
+  font-size:13.8px;
+  line-height:1.8;
+  color:rgba(248,244,234,.84);
+  font-weight:300;
+}
+.note-text .urdu{ font-size:14.6px; }
+
+.nudge{
+  margin:0;
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:rgba(232,200,125,.62);
+  text-align:center;
+  transition:opacity .5s ease, max-height .5s ease;
+  max-height:40px;
+  opacity:1;
+}
+.nudge.gone{
+  opacity:0;
+  max-height:0;
+  overflow:hidden;
+}
+
+/* ============================================================
+   STAGE 7 — OUR 2027 DUA & FINALE
+   ============================================================ */
+.finale-head{
+  position:relative;
+  width:100%;
+  text-align:center;
+  padding:6px 0 2px;
+}
+
+.finale-crescent{
+  width:78px;
+  height:78px;
+  margin:0 auto 8px;
+  display:block;
+  filter:drop-shadow(0 0 24px rgba(232,200,125,.5));
+  animation:crescentFloat 6s ease-in-out infinite;
+}
+@keyframes crescentFloat{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-6px); }
+}
+
+.finale-title{
+  margin:0;
+  font-family:'Marcellus',serif;
+  font-weight:400;
+  font-size:clamp(25px,7.8vw,33px);
+  line-height:1.18;
+  letter-spacing:.01em;
+  color:var(--ivory);
+  text-shadow:0 0 30px rgba(232,200,125,.3);
+}
+.finale-title span{
+  display:block;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(34px,11vw,44px);
+  color:var(--gold);
+  line-height:1.1;
+  margin-top:2px;
+  text-shadow:0 0 28px rgba(232,200,125,.55);
+}
+
+.signature{
+  margin:14px 0 0;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(24px,7.4vw,30px);
+  color:var(--gold);
+  line-height:1.3;
+  text-shadow:0 0 22px rgba(232,200,125,.45);
+}
+
+/* Keepsake card */
+.keepsake{
+  width:100%;
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transform:scale(.94);
+  transition:
+    max-height .95s cubic-bezier(.2,.7,.2,1),
+    opacity .75s ease,
+    transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.keepsake.show{
+  max-height:640px;
+  opacity:1;
+  transform:scale(1);
+}
+
+.keepsake-inner{
+  position:relative;
+  width:100%;
+  padding:26px 20px 22px;
+  border-radius:24px;
+  border:1px solid rgba(232,200,125,.5);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(232,200,125,.16), transparent 62%),
+    linear-gradient(160deg, rgba(17,43,41,.94), rgba(6,20,19,.96));
+  box-shadow:
+    0 0 46px rgba(232,200,125,.22),
+    0 22px 60px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.14);
+  text-align:center;
+  overflow:hidden;
+}
+.keepsake-inner::before{
+  content:'';
+  position:absolute;
+  inset:8px;
+  border-radius:18px;
+  border:1px solid rgba(232,200,125,.22);
+  pointer-events:none;
+}
+
+.keepsake-stars{
+  font-size:13px;
+  letter-spacing:.5em;
+  color:rgba(232,200,125,.7);
+  margin-bottom:12px;
+  padding-left:.5em;
+}
+
+.keepsake-names{
+  margin:0;
+  font-family:'Marcellus',serif;
+  font-size:clamp(20px,6.4vw,26px);
+  letter-spacing:.04em;
+  color:var(--ivory);
+  line-height:1.3;
+  text-shadow:0 0 22px rgba(232,200,125,.4);
+}
+.keepsake-names em{
+  font-style:normal;
+  color:var(--gold);
+  padding:0 6px;
+}
+
+.keepsake-divider{
+  width:64px;
+  height:1px;
+  margin:14px auto;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.keepsake-line{
+  margin:0;
+  font-family:'Amiri',serif;
+  font-style:italic;
+  font-size:14.2px;
+  line-height:1.72;
+  color:rgba(248,244,234,.82);
+}
+
+.keepsake-stamp{
+  display:inline-block;
+  margin-top:18px;
+  padding:7px 16px;
+  border-radius:999px;
+  border:1px solid rgba(232,200,125,.4);
+  background:rgba(232,200,125,.08);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(232,200,125,.9);
+  font-weight:500;
+}
+
+/* ============================================================
+   MISC / UTILITIES
+   ============================================================ */
+.hidden{ display:none !important; }
+
+@media (prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.12s !important;
+  }
+}
+
+@media (max-height:640px){
+  .stage{ padding-top:calc(env(safe-area-inset-top,0px) + 64px); }
+  .arch-wrap{ width:min(52vw,190px); }
+  .stage-inner{ gap:13px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ GLOBAL CANVAS SKY ============ -->
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- ============ PHONE FRAME ============ -->
+<div class="phone" id="phone">
+
+  <!-- Delicate 8-point star lattice watermark -->
+  <svg class="lattice" aria-hidden="true" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <pattern id="latticePat" width="56" height="56" patternUnits="userSpaceOnUse">
+        <g stroke="#e8c87d" fill="none" stroke-width=".7">
+          <rect x="16" y="16" width="24" height="24"/>
+          <rect x="16" y="16" width="24" height="24" transform="rotate(45 28 28)"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="400" height="800" fill="url(#latticePat)"/>
+  </svg>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <button class="icon-btn" id="backBtn" aria-label="Go back" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+           stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 5 8 12l7 7"/>
+      </svg>
+    </button>
+
+    <div class="progress-wrap">
+      <div class="progress-label" id="progressLabel">01 / 07</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <button class="icon-btn" id="muteBtn" aria-label="Toggle ambient sound" type="button">
+      <svg class="ico-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4z"/>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+        <path d="M18.4 5.6a9 9 0 0 1 0 12.8"/>
+      </svg>
+      <svg class="ico-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4z"/>
+        <path d="M16 9.5l5 5M21 9.5l-5 5"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- ============================================================
+       STAGE 1 — THE MOONLIT ARCHWAY
+       ============================================================ -->
+  <section class="stage active" data-stage="1" aria-label="Opening gate">
+    <div class="stage-inner center">
+
+      <div class="arch-wrap">
+        <svg class="arch-svg" viewBox="0 0 240 330" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldLine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f6e7ba"/>
+              <stop offset="45%" stop-color="#e8c87d"/>
+              <stop offset="100%" stop-color="#9c7c37"/>
+            </linearGradient>
+            <radialGradient id="archGlow" cx="50%" cy="32%" r="62%">
+              <stop offset="0%" stop-color="#e8c87d" stop-opacity=".22"/>
+              <stop offset="100%" stop-color="#e8c87d" stop-opacity="0"/>
+            </radialGradient>
+            <mask id="cresMask">
+              <rect width="240" height="330" fill="#ffffff"/>
+              <circle cx="131" cy="86" r="18" fill="#000000"/>
+            </mask>
+          </defs>
+
+          <ellipse cx="120" cy="150" rx="108" ry="150" fill="url(#archGlow)"/>
+
+          <!-- Outer Mughal arch -->
+          <path d="M28 322 L28 168 C28 118 62 84 120 42 C178 84 212 118 212 168 L212 322"
+                stroke="url(#goldLine)" stroke-width="1.7" stroke-linecap="round" opacity=".88"/>
+          <!-- Inner arch -->
+          <path d="M40 322 L40 172 C40 128 70 96 120 58 C170 96 200 128 200 172 L200 322"
+                stroke="url(#goldLine)" stroke-width=".8" stroke-linecap="round" opacity=".42"/>
+          <!-- Base line -->
+          <line x1="14" y1="322" x2="226" y2="322" stroke="url(#goldLine)" stroke-width="1" opacity=".38"/>
+
+          <!-- Crescent moon -->
+          <circle cx="120" cy="86" r="20" fill="url(#goldLine)" mask="url(#cresMask)" opacity=".95"/>
+          <circle cx="120" cy="86" r="31" fill="none" stroke="#e8c87d" stroke-width=".5" opacity=".22"/>
+
+          <!-- Tiny stars in the arch -->
+          <g fill="#e8c87d">
+            <circle cx="78" cy="150" r="1.1" opacity=".55"/>
+            <circle cx="166" cy="132" r="1.3" opacity=".45"/>
+            <circle cx="60" cy="214" r=".9" opacity=".4"/>
+            <circle cx="180" cy="198" r="1" opacity=".42"/>
+            <circle cx="150" cy="238" r=".8" opacity=".35"/>
+          </g>
+        </svg>
+
+        <button class="seal" id="seal" type="button" aria-label="Star seal with H">
+          <svg class="seal-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="seal-ring" cx="60" cy="60" r="51"/>
+            <g class="seal-star" transform="translate(60,60)">
+              <rect x="-31" y="-31" width="62" height="62"/>
+              <rect x="-31" y="-31" width="62" height="62" transform="rotate(45)"/>
+            </g>
+          </svg>
+          <span class="seal-letter">H</span>
+        </button>
+      </div>
+
+      <p class="eyebrow">Before 2027 Begins</p>
+      <h1 class="script">for Hoor</h1>
+      <p class="poetic">Not everyone deserves a whole world built out of midnight stars. You did.</p>
+
+      <button class="cta" id="enterBtn" type="button">Enter Your Chapter</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STAGE 2 — THE PLOT TWIST
+       ============================================================ -->
+  <section class="stage" data-stage="2" aria-label="The plot twist">
+    <div class="stage-inner">
+
+      <p class="eyebrow">Chapter Two</p>
+      <h2 class="title">The Plot Twist</h2>
+      <p class="poetic">Three walls. Three taps. Watch every single one of them fall.</p>
+
+      <div class="walls" id="walls">
+        <button class="wall" type="button" data-wall="1">
+          <span class="wall-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="10" width="16" height="10" rx="2"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            </svg>
+          </span>
+          <span class="wall-text">
+            <b>Wall #1</b>
+            Keep everyone at arm's length.
+          </span>
+        </button>
+
+        <button class="wall" type="button" data-wall="2">
+          <span class="wall-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="10" width="16" height="10" rx="2"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            </svg>
+          </span>
+          <span class="wall-text">
+            <b>Wall #2</b>
+            Never chase, never drop the guard.
+          </span>
+        </button>
+
+        <button class="wall" type="button" data-wall="3">
+          <span class="wall-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="10" width="16" height="10" rx="2"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            </svg>
+          </span>
+          <span class="wall-text">
+            <b>Wall #3</b>
+            Then Hoor showed up — and every rule broke.
+          </span>
+        </button>
+      </div>
+
+      <div class="reveal" id="wallMessage">
+        <div class="card card-glow">
+          <p class="body-text">
+            I honestly still don't know how I fell for you this hard, Hoor.
+            <span class="urdu">Main jo kisi ko munh tak nahi lagata…</span>
+            never gave anyone my time, never let anyone get close —
+            <span class="urdu">aur aaj tumhare peeche bilkul pagal hoon.</span>
+            You didn't even have to try. You just showed up and quietly ruined every defense I had.
+          </p>
+        </div>
+      </div>
+
+      <button class="cta hold" id="wallContinue" type="button">Continue</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STAGE 3 — THE DEEP SWAN LAKE
+       ============================================================ -->
+  <section class="stage" data-stage="3" aria-label="The deep Swan Lake">
+    <div class="stage-inner">
+
+      <p class="eyebrow">Chapter Three</p>
+      <h2 class="title">The Deep Swan Lake</h2>
+
+      <div class="lake-frame" id="lakeFrame" role="button" tabindex="0"
+           aria-label="Tap to ripple the lake">
+        <svg class="lake-svg" id="lakeSvg" viewBox="0 0 320 200"
+             preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0d3130"/>
+              <stop offset="100%" stop-color="#061a19"/>
+            </linearGradient>
+            <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#14514a"/>
+              <stop offset="30%" stop-color="#0e3a36"/>
+              <stop offset="100%" stop-color="#041413"/>
+            </linearGradient>
+            <radialGradient id="horizonG" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#8dd5cf" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#8dd5cf" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="moonG" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fffdf6" stop-opacity=".95"/>
+              <stop offset="55%" stop-color="#e8c87d" stop-opacity=".45"/>
+              <stop offset="100%" stop-color="#e8c87d" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="mistG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8dd5cf" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#8dd5cf" stop-opacity=".16"/>
+              <stop offset="100%" stop-color="#8dd5cf" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Night sky -->
+          <rect width="320" height="200" fill="url(#skyG)"/>
+
+          <!-- Horizon glow -->
+          <ellipse cx="160" cy="74" rx="150" ry="34" fill="url(#horizonG)"/>
+
+          <!-- Water -->
+          <rect y="74" width="320" height="126" fill="url(#waterG)"/>
+
+          <!-- Moon -->
+          <circle cx="160" cy="42" r="26" fill="url(#moonG)"/>
+          <circle cx="160" cy="42" r="11" fill="#fffdf6" opacity=".9"/>
+          <circle cx="166" cy="39" r="9.5" fill="#0c2b29" opacity=".92"/>
+
+          <!-- Moon reflection -->
+          <g class="moon-reflect">
+            <ellipse cx="160" cy="84" rx="16" ry="3.2" fill="#fffdf6" opacity=".26"/>
+            <ellipse cx="160" cy="94" rx="11" ry="2.2" fill="#fffdf6" opacity=".19"/>
+            <ellipse cx="160" cy="104" rx="7.5" ry="1.7" fill="#fffdf6" opacity=".13"/>
+            <ellipse cx="160" cy="114" rx="5" ry="1.3" fill="#fffdf6" opacity=".09"/>
+          </g>
+
+          <!-- Water shimmer lines -->
+          <g class="water-shimmer" stroke="#8dd5cf" stroke-width="1" stroke-linecap="round" opacity=".25">
+            <line x1="40" y1="92" x2="106" y2="92"/>
+            <line x1="196" y1="100" x2="268" y2="100"/>
+            <line x1="66" y1="118" x2="128" y2="118"/>
+            <line x1="184" y1="128" x2="256" y2="128"/>
+            <line x1="30" y1="146" x2="92" y2="146"/>
+            <line x1="216" y1="152" x2="288" y2="152"/>
+            <line x1="100" y1="168" x2="168" y2="168"/>
+          </g>
+
+          <!-- Distant ripples -->
+          <g fill="none" stroke="#8dd5cf" stroke-width=".7" opacity=".16">
+            <ellipse cx="86" cy="132" rx="26" ry="4"/>
+            <ellipse cx="86" cy="132" rx="40" ry="6"/>
+            <ellipse cx="236" cy="158" rx="30" ry="4.5"/>
+            <ellipse cx="236" cy="158" rx="46" ry="6.5"/>
+          </g>
+
+          <!-- Swan -->
+          <g class="swan-glide">
+            <g class="swan-bob">
+
+              <!-- water shadow / reflection -->
+              <ellipse cx="112" cy="139" rx="30" ry="5" fill="#000000" opacity=".28"/>
+              <g opacity=".16" transform="translate(0,278) scale(1,-1)">
+                <path d="M88 122 C 86 112 98 106 112 106 C 128 106 138 112 136 122 C 134 132 120 136 108 135 C 96 134 90 130 88 122 Z"
+                      fill="#fbf7ee"/>
+              </g>
+
+              <!-- tail -->
+              <path d="M134 116 L 148 109 L 139 124 Z" fill="#efe9db"/>
+
+              <!-- body -->
+              <path d="M88 122 C 86 112 98 106 112 106 C 128 106 138 112 136 122 C 134 132 120 136 108 135 C 96 134 90 130 88 122 Z"
+                    fill="#fbf7ee"/>
+
+              <!-- wing -->
+              <path d="M96 120 C 106 112 124 112 134 121"
+                    fill="none" stroke="rgba(180,196,190,.65)" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M100 126 C 110 120 124 120 132 127"
+                    fill="none" stroke="rgba(180,196,190,.42)" stroke-width="1.2" stroke-linecap="round"/>
+
+              <!-- neck -->
+              <path d="M118 114 C 126 100 128 88 122 80 C 118 74 110 74 107 80"
+                    fill="none" stroke="#fbf7ee" stroke-width="7.4" stroke-linecap="round"/>
+
+              <!-- head -->
+              <circle cx="106" cy="78" r="6.4" fill="#fbf7ee"/>
+
+              <!-- beak -->
+              <path d="M101 76 L 91 79 L 101 82 Z" fill="#e8c87d"/>
+              <path d="M101 79 L 92 79" stroke="rgba(120,90,40,.5)" stroke-width=".6"/>
+
+              <!-- eye -->
+              <circle cx="104.4" cy="76.4" r="1.05" fill="#0a211f"/>
+            </g>
+          </g>
+
+          <!-- Mist layers -->
+          <ellipse class="mist-a" cx="120" cy="192" rx="140" ry="16" fill="url(#mistG)"/>
+          <ellipse class="mist-b" cx="210" cy="186" rx="120" ry="13" fill="url(#mistG)" opacity=".7"/>
+        </svg>
+
+        <span class="lake-hint">Tap to Ripple the Lake</span>
+      </div>
+
+      <div class="reveal" id="lakeReveal">
+        <div class="card card-glow">
+          <p class="body-text">
+            <strong>Uff… your eyes.</strong> Literally a deep, endless Swan Lake —
+            calm and breathtaking on the surface, completely impossible to escape once you fall in.
+          </p>
+          <p class="body-text" style="margin-top:12px">
+            Honestly, MashaAllah, it's unfair how easily one glance from you erases every single
+            thought in my head. <span class="urdu">Duniya mein aankhein sab ki hoti hain… par
+            doobne ka maza sirf tumhari aankhon mein hai.</span>
+          </p>
+        </div>
+      </div>
+
+      <button class="cta hold" id="lakeContinue" type="button">Continue</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STAGE 4 — THE CROWN JEWEL: AN AALIMA
+       ============================================================ -->
+  <section class="stage" data-stage="4" aria-label="The crown jewel">
+    <div class="stage-inner">
+
+      <p class="eyebrow">Chapter Four</p>
+
+      <div class="radiant-head">
+        <svg class="radiant-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f6e7ba"/>
+              <stop offset="100%" stop-color="#c9a55a"/>
+            </linearGradient>
+            <mask id="crMask">
+              <rect width="100" height="100" fill="#fff"/>
+              <circle cx="54.5" cy="36" r="8.4" fill="#000"/>
+            </mask>
+          </defs>
+          <g class="radiant-rays">
+            <g stroke="url(#rg)" stroke-width=".7" opacity=".5">
+              <line x1="50" y1="4" x2="50" y2="16"/>
+              <line x1="50" y1="84" x2="50" y2="96"/>
+              <line x1="4" y1="50" x2="16" y2="50"/>
+              <line x1="84" y1="50" x2="96" y2="50"/>
+              <line x1="17" y1="17" x2="26" y2="26"/>
+              <line x1="74" y1="74" x2="83" y2="83"/>
+              <line x1="83" y1="17" x2="74" y2="26"/>
+              <line x1="26" y1="74" x2="17" y2="83"/>
+            </g>
+          </g>
+          <circle cx="50" cy="36" r="12" fill="url(#rg)" mask="url(#crMask)"/>
+          <circle cx="50" cy="70" r="9" fill="none" stroke="url(#rg)" stroke-width="1" opacity=".6"/>
+          <rect x="41" y="61" width="18" height="18" fill="none" stroke="url(#rg)" stroke-width="1" opacity=".55"/>
+          <rect x="41" y="61" width="18" height="18" fill="none" stroke="url(#rg)" stroke-width="1"
+                opacity=".55" transform="rotate(45 50 70)"/>
+        </svg>
+        <h2 class="title">The Crown Jewel</h2>
+        <p class="poetic" style="margin-top:6px">An Aalima — Deen, Noor &amp; a heart of sukoon.</p>
+      </div>
+
+      <div class="jewels" id="jewels">
+
+        <button class="jewel" type="button" data-jewel="1">
+          <span class="jewel-head">
+            <span class="jewel-glyph" aria-hidden="true">✦</span>
+            <span class="jewel-title">Sab Se Badh Kar — An Aalima</span>
+            <span class="jewel-plus" aria-hidden="true">+</span>
+          </span>
+          <span class="jewel-body">
+            <p>
+              Out of everything that drew me to you, this stands above it all —
+              <strong>you are an Aalima.</strong> The wisdom, the knowledge of Deen,
+              the quiet noor and dignity you carry…
+            </p>
+            <p class="urdu">
+              Duniya mein khoobsurat chehre bohat hain, par Deen aur khoobsurti ka aisa pure
+              combination? That's literally once-in-a-lifetime.
+            </p>
+          </span>
+        </button>
+
+        <button class="jewel" type="button" data-jewel="2">
+          <span class="jewel-head">
+            <span class="jewel-glyph" aria-hidden="true">❈</span>
+            <span class="jewel-title">Your Nature — Pure Sukoon</span>
+            <span class="jewel-plus" aria-hidden="true">+</span>
+          </span>
+          <span class="jewel-body">
+            <p>
+              Your nature is genuinely unreal. Soft without being weak, grounded without
+              being cold — talking to you doesn't feel like noise, it literally feels like
+              <strong>sukoon</strong> after the longest day.
+            </p>
+          </span>
+        </button>
+
+        <button class="jewel" type="button" data-jewel="3">
+          <span class="jewel-head">
+            <span class="jewel-glyph" aria-hidden="true">✧</span>
+            <span class="jewel-title">Effortlessly Outclassing Everyone</span>
+            <span class="jewel-plus" aria-hidden="true">+</span>
+          </span>
+          <span class="jewel-body">
+            <p>
+              MashaAllah, you don't even realize the level you're on. Half the world tries
+              so hard to be impressive, <span class="urdu">aur tum bas normal rehte hue
+              sab ko peeche chhor deti ho.</span>
+            </p>
+          </span>
+        </button>
+      </div>
+
+      <button class="cta hold" id="jewelContinue" type="button">Continue</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STAGE 5 — UNSHAKEN & MINE
+       ============================================================ -->
+  <section class="stage" data-stage="5" aria-label="Unshaken and mine">
+    <div class="stage-inner">
+
+      <p class="eyebrow">Chapter Five</p>
+      <h2 class="title">Unshaken &amp; Mine</h2>
+      <p class="poetic">The two things that locked my heart for good.</p>
+
+      <div class="medallions" id="medallions">
+
+        <button class="medallion" type="button" data-med="1">
+          <span class="med-ring">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ring-a" cx="50" cy="50" r="46"/>
+              <circle class="ring-b" cx="50" cy="50" r="38"/>
+            </svg>
+            <span class="med-icon" aria-hidden="true">❖</span>
+          </span>
+          <h3 class="med-name">Your Loyalty</h3>
+          <span class="med-meter"><span class="med-fill"></span></span>
+          <span class="med-tag">Tap to lock</span>
+          <span class="med-body">
+            <p>
+              In a world where people switch up for nothing, your loyalty feels like home.
+              Unshaken, honest, real — <span class="urdu">meri jaan,</span> knowing you stand
+              firm beside me is the kind of peace money can't buy.
+            </p>
+          </span>
+        </button>
+
+        <button class="medallion" type="button" data-med="2">
+          <span class="med-ring">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ring-a" cx="50" cy="50" r="46"/>
+              <circle class="ring-b" cx="50" cy="50" r="38"/>
+            </svg>
+            <span class="med-icon" aria-hidden="true">✷</span>
+          </span>
+          <h3 class="med-name">Your Possessiveness</h3>
+          <span class="med-meter"><span class="med-fill"></span></span>
+          <span class="med-tag">Tap to lock</span>
+          <span class="med-body">
+            <p>
+              And don't think I don't notice your possessiveness. Honestly? I'm obsessed with it.
+              The way you claim what's yours and don't share…
+              <span class="urdu">mujhe usse zara problem nahi — balke dil karta hai tum thoda
+              aur haq jatao.</span> Nobody else even exists in my frame anyway.
+            </p>
+          </span>
+        </button>
+      </div>
+
+      <button class="cta hold" id="medContinue" type="button">Continue</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STAGE 6 — A LITTLE EXTRA BUTTER
+       ============================================================ -->
+  <section class="stage" data-stage="6" aria-label="A little extra butter">
+    <div class="stage-inner">
+
+      <p class="eyebrow">Chapter Six</p>
+      <h2 class="title">A Little Extra Butter</h2>
+      <p class="poetic">Three tiny seals. Three sweet secrets. Open them all.</p>
+
+      <div class="seals-row" id="sealsRow">
+
+        <button class="seal-btn" type="button" data-note="1">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="wax" cx="20" cy="20" r="16"/>
+            <rect class="wax-star" x="13" y="13" width="14" height="14"/>
+            <rect class="wax-star" x="13" y="13" width="14" height="14" transform="rotate(45 20 20)"/>
+          </svg>
+          <span class="seal-cap">Tap #1</span>
+        </button>
+
+        <button class="seal-btn" type="button" data-note="2">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="wax" cx="20" cy="20" r="16"/>
+            <rect class="wax-star" x="13" y="13" width="14" height="14"/>
+            <rect class="wax-star" x="13" y="13" width="14" height="14" transform="rotate(45 20 20)"/>
+          </svg>
+          <span class="seal-cap">Tap #2</span>
+        </button>
+
+        <button class="seal-btn" type="button" data-note="3">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="wax" cx="20" cy="20" r="16"/>
+            <rect class="wax-star" x="13" y="13" width="14" height="14"/>
+            <rect class="wax-star" x="13" y="13" width="14" height="14" transform="rotate(45 20 20)"/>
+          </svg>
+          <span class="seal-cap">Tap #3</span>
+        </button>
+      </div>
+
+      <div class="note-card" id="noteCard">
+        <div class="card card-glow" id="noteInner">
+          <h4 class="note-title" id="noteTitle"></h4>
+          <p class="note-text" id="noteText"></p>
+        </div>
+      </div>
+
+      <p class="nudge" id="nudge">Open all 3 — trust me</p>
+
+      <button class="cta hold" id="noteContinue" type="button">Continue</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STAGE 7 — OUR 2027 DUA & FINALE
+       ============================================================ -->
+  <section class="stage" data-stage="7" aria-label="Our 2027 dua and finale">
+    <div class="stage-inner center">
+
+      <div class="finale-head">
+        <svg class="finale-crescent" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f6e7ba"/>
+              <stop offset="100%" stop-color="#c9a55a"/>
+            </linearGradient>
+            <mask id="fcMask">
+              <rect width="100" height="100" fill="#fff"/>
+              <circle cx="58" cy="46" r="22" fill="#000"/>
+            </mask>
+          </defs>
+          <circle cx="50" cy="50" r="34" fill="url(#fg)" mask="url(#fcMask)"/>
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#e8c87d" stroke-width=".6" opacity=".28"/>
+          <g fill="#e8c87d">
+            <circle cx="20" cy="26" r="1.4" opacity=".7"/>
+            <circle cx="84" cy="70" r="1.2" opacity=".6"/>
+            <circle cx="78" cy="20" r="1" opacity=".5"/>
+          </g>
+        </svg>
+
+        <h2 class="finale-title">
+          Happy New Year 2027,
+          <span>Hoor</span>
+        </h2>
+      </div>
+
+      <div class="card card-glow">
+        <p class="body-text">
+          My real wish for 2027 isn't just fireworks and loud noise — it's a quiet,
+          sincere dua for you. May Allah bless your 2027 with endless <strong>barakah</strong>,
+          <strong>sukoon</strong>, <strong>hifazat</strong>, bright wins in both Deen and Dunya,
+          and a heart that never carries heavy weight.
+        </p>
+        <p class="body-text" style="margin-top:12px">
+          And my one selfish dua? That every single New Year from here on finds us loyal,
+          fearless, protective of each other, and right by each other's side —
+          <strong>Inshallah.</strong>
+        </p>
+        <p class="signature" style="text-align:center">Completely yours, Hassnain</p>
+      </div>
+
+      <button class="cta" id="sealBtn" type="button">Seal Our 2027 Dua</button>
+
+      <div class="keepsake" id="keepsake">
+        <div class="keepsake-inner">
+          <div class="keepsake-stars" aria-hidden="true">✦ ✦ ✦</div>
+          <h3 class="keepsake-names">Hoor <em>✦</em> Hassnain</h3>
+          <div class="keepsake-divider" aria-hidden="true"></div>
+          <p class="keepsake-line">
+            Deen, Loyalty &amp; Deep Swan Lake Eyes<br>
+            2027 &amp; Beyond, Inshallah
+          </p>
+          <div class="keepsake-stamp">January 01, 2027</div>
+        </div>
+      </div>
+
+      <button class="cta ghost hold" id="replayBtn" type="button">Replay From Beginning</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ==========================================================
+     CANVAS SKY ENGINE
+     ========================================================== */
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d', { alpha: true });
+
+  let W = 0, H = 0, DPR = 1;
+
+  let stars = [];
+  let dust = [];
+  let shooting = [];
+  let ripples = [];
+  let sparks = [];
+  let fireworks = [];
+
+  let shootCooldown = 5;
+  let fireworkTimer = 0;
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  /* Pre-rendered dust sprite */
+  const dustSprite = document.createElement('canvas');
+  dustSprite.width = dustSprite.height = 32;
+  (function makeDustSprite(){
+    const c = dustSprite.getContext('2d');
+    const g = c.createRadialGradient(16, 16, 0, 16, 16, 16);
+    g.addColorStop(0, 'rgba(255,236,190,1)');
+    g.addColorStop(0.35, 'rgba(232,200,125,.55)');
+    g.addColorStop(1, 'rgba(232,200,125,0)');
+    c.fillStyle = g;
+    c.fillRect(0, 0, 32, 32);
+  })();
+
+  function buildStars(){
+    const count = Math.max(40, Math.min(110, Math.round((W * H) / 9000)));
+    stars = [];
+    for(let i = 0; i < count; i++){
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: rand(0.4, 1.6),
+        base: rand(0.22, 0.82),
+        phase: Math.random() * Math.PI * 2,
+        speed: rand(0.35, 1.35)
+      });
+    }
+  }
+
+  function buildDust(){
+    const n = Math.max(14, Math.min(30, Math.round((W * H) / 28000)));
+    dust = [];
+    for(let i = 0; i < n; i++){
+      dust.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: rand(1.2, 3),
+        vy: rand(-16, -5),
+        vx: rand(-7, 7),
+        a: rand(0.16, 0.5),
+        ph: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    buildStars();
+    buildDust();
+  }
+
+  /* ---------- Draw: stars ---------- */
+  function drawStars(t){
+    for(let i = 0; i < stars.length; i++){
+      const s = stars[i];
+      const tw = 0.6 + 0.4 * Math.sin(t * 0.001 * s.speed + s.phase);
+      const a = s.base * tw;
+      if(a <= 0.01) continue;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(248,244,234,' + a.toFixed(3) + ')';
+      ctx.fill();
+      if(s.r > 1.15){
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(232,200,125,' + (a * 0.13).toFixed(3) + ')';
+        ctx.fill();
+      }
+    }
+  }
+
+  /* ---------- Dust motes ---------- */
+  function updateDust(dt){
+    for(let i = 0; i < dust.length; i++){
+      const d = dust[i];
+      d.y += d.vy * dt;
+      d.x += d.vx * dt + Math.sin(d.y * 0.01 + d.ph) * 0.25;
+      if(d.y < -16){ d.y = H + 16; d.x = Math.random() * W; }
+      if(d.x < -16) d.x = W + 16;
+      if(d.x > W + 16) d.x = -16;
+    }
+  }
+
+  function drawDust(t){
+    for(let i = 0; i < dust.length; i++){
+      const d = dust[i];
+      const a = d.a * (0.6 + 0.4 * Math.sin(t * 0.0012 + d.ph));
+      if(a <= 0.01) continue;
+      const size = d.r * 9;
+      ctx.globalAlpha = a;
+      ctx.drawImage(dustSprite, d.x - size / 2, d.y - size / 2, size, size);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- Shooting stars ---------- */
+  function updateShooting(dt){
+    shootCooldown -= dt;
+    if(shootCooldown <= 0 && shooting.length < 2){
+      shootCooldown = rand(7, 16);
+      const sx = rand(0, W * 0.75);
+      const sy = rand(0, H * 0.42);
+      shooting.push({
+        x: sx,
+        y: sy,
+        vx: rand(190, 340),
+        vy: rand(70, 155),
+        life: 1,
+        len: rand(60, 130)
+      });
+    }
+    for(let i = shooting.length - 1; i >= 0; i--){
+      const s = shooting[i];
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      s.life -= dt * 0.85;
+      if(s.life <= 0 || s.x > W + 200 || s.y > H + 200){
+        shooting.splice(i, 1);
+      }
+    }
+  }
+
+  function drawShooting(){
+    for(let i = 0; i < shooting.length; i++){
+      const s = shooting[i];
+      const mag = Math.hypot(s.vx, s.vy) || 1;
+      const tx = s.x - (s.vx / mag) * s.len;
+      const ty = s.y - (s.vy / mag) * s.len;
+      const g = ctx.createLinearGradient(s.x, s.y, tx, ty);
+      g.addColorStop(0, 'rgba(248,244,234,' + (0.85 * s.life).toFixed(3) + ')');
+      g.addColorStop(0.5, 'rgba(232,200,125,' + (0.35 * s.life).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(232,200,125,0)');
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+    }
+  }
+
+  /* ---------- Ripples ---------- */
+  function spawnRipple(x, y){
+    ripples.push({
+      x: x,
+      y: y,
+      r: 4,
+      max: rand(130, 230),
+      life: 1,
+      speed: rand(70, 115)
+    });
+  }
+
+  function updateRipples(dt){
+    for(let i = ripples.length - 1; i >= 0; i--){
+      const r = ripples[i];
+      r.r += r.speed * dt;
+      r.life -= dt * 0.72;
+      if(r.life <= 0 || r.r > r.max) ripples.splice(i, 1);
+    }
+  }
+
+  function drawRipples(){
+    for(let i = 0; i < ripples.length; i++){
+      const r = ripples[i];
+      const a = r.life * 0.6;
+      const flat = 0.36;
+
+      ctx.beginPath();
+      ctx.ellipse(r.x, r.y, r.r, r.r * flat, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(141,213,207,' + a.toFixed(3) + ')';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(r.x, r.y, r.r * 0.66, r.r * 0.66 * flat, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(232,200,125,' + (a * 0.62).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(r.x, r.y, r.r * 0.34, r.r * 0.34 * flat, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,253,246,' + (a * 0.4).toFixed(3) + ')';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+  }
+
+  /* ---------- Sparks ---------- */
+  function spawnSparks(x, y, count, color){
+    const n = count || 20;
+    for(let i = 0; i < n; i++){
+      const ang = Math.random() * Math.PI * 2;
+      const sp = rand(60, 220);
+      sparks.push({
+        x: x,
+        y: y,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp - rand(20, 60),
+        life: 1,
+        decay: rand(0.8, 1.7),
+        size: rand(1, 2.6),
+        color: color || '#e8c87d'
+      });
+    }
+  }
+
+  function spawnSparksFromRect(rect, count, color){
+    if(!rect) return;
+    spawnSparks(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2,
+      count || 20,
+      color
+    );
+  }
+
+  function updateSparks(dt){
+    for(let i = sparks.length - 1; i >= 0; i--){
+      const s = sparks[i];
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      s.vy += 120 * dt;
+      s.vx *= 0.985;
+      s.life -= s.decay * dt;
+      if(s.life <= 0) sparks.splice(i, 1);
+    }
+  }
+
+  function drawSparks(){
+    for(let i = 0; i < sparks.length; i++){
+      const s = sparks[i];
+      const a = Math.max(0, s.life);
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(s.color, a);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.size * 3.4, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(s.color, a * 0.14);
+      ctx.fill();
+    }
+  }
+
+  function hexToRgba(hex, alpha){
+    const h = hex.replace('#', '');
+    const r = parseInt(h.substring(0, 2), 16);
+    const g = parseInt(h.substring(2, 4), 16);
+    const b = parseInt(h.substring(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha.toFixed(3) + ')';
+  }
+
+  /* ---------- Fireworks ---------- */
+  const FW_COLORS = ['#e8c87d', '#8dd5cf', '#f8f4ea', '#f0c4c0', '#9fe0c0', '#f6e7ba'];
+
+  function launchFirework(x, y){
+    const c = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+    const n = 36;
+    for(let i = 0; i < n; i++){
+      const ang = (i / n) * Math.PI * 2 + rand(-0.16, 0.16);
+      const sp = rand(70, 190);
+      fireworks.push({
+        x: x,
+        y: y,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp,
+        life: 1,
+        decay: rand(0.5, 0.95),
+        size: rand(1.2, 2.9),
+        color: Math.random() < 0.28 ? '#f8f4ea' : c
+      });
+    }
+    /* soft flash */
+    for(let i = 0; i < 8; i++){
+      const ang = Math.random() * Math.PI * 2;
+      fireworks.push({
+        x: x,
+        y: y,
+        vx: Math.cos(ang) * rand(10, 40),
+        vy: Math.sin(ang) * rand(10, 40),
+        life: 0.7,
+        decay: 1.6,
+        size: rand(3, 6),
+        color: '#f8f4ea'
+      });
+    }
+  }
+
+  function updateFireworks(dt){
+    for(let i = fireworks.length - 1; i >= 0; i--){
+      const f = fireworks[i];
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+      f.vy += 55 * dt;
+      f.vx *= 0.985;
+      f.vy *= 0.985;
+      f.life -= f.decay * dt;
+      if(f.life <= 0) fireworks.splice(i, 1);
+    }
+  }
+
+  function drawFireworks(){
+    for(let i = 0; i < fireworks.length; i++){
+      const f = fireworks[i];
+      const a = Math.max(0, f.life);
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(f.color, a);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.size * 4, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(f.color, a * 0.11);
+      ctx.fill();
+    }
+  }
+
+  /* ---------- Main animation loop ---------- */
+  let currentStage = 1;
+  let lastT = performance.now();
+
+  function frame(t){
+    const dt = Math.min((t - lastT) / 1000, 0.05);
+    lastT = t;
+
+    ctx.clearRect(0, 0, W, H);
+
+    drawStars(t);
+
+    updateDust(dt);
+    drawDust(t);
+
+    updateShooting(dt);
+    drawShooting();
+
+    updateRipples(dt);
+    drawRipples();
+
+    updateSparks(dt);
+    drawSparks();
+
+    updateFireworks(dt);
+    drawFireworks();
+
+    if(currentStage === 7){
+      fireworkTimer -= dt;
+      if(fireworkTimer <= 0){
+        fireworkTimer = rand(0.55, 1.5);
+        launchFirework(rand(W * 0.16, W * 0.84), rand(H * 0.14, H * 0.55));
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('orientationchange', function(){
+    setTimeout(resize, 220);
+  }, { passive: true });
+
+  requestAnimationFrame(frame);
+
+  /* ==========================================================
+     AUDIO — “Happy New Year” celesta melody + firecracker FX
+     ========================================================== */
+  const NOTE = {
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77
+  };
+
+  /* Festive “Happy New Year” chorus motif — bright, major, loopable */
+  const HNY = [
+    [NOTE.E5, 0.5], [NOTE.E5, 0.5], [NOTE.E5, 0.5], [NOTE.C5, 1.0],
+    [NOTE.E5, 0.5], [NOTE.E5, 0.5], [NOTE.E5, 0.5], [NOTE.C5, 1.0],
+    [NOTE.D5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 0.5], [NOTE.B4, 0.5],
+    [NOTE.C5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 0.5], [NOTE.B4, 1.0],
+    [NOTE.A4, 0.5], [NOTE.A4, 0.5], [NOTE.G4, 0.5], [NOTE.F4, 0.5],
+    [NOTE.G4, 0.5], [NOTE.A4, 0.5], [NOTE.G4, 0.5], [NOTE.F4, 1.0],
+
+    [NOTE.E5, 0.5], [NOTE.E5, 0.5], [NOTE.E5, 0.5], [NOTE.C5, 1.0],
+    [NOTE.E5, 0.5], [NOTE.E5, 0.5], [NOTE.E5, 0.5], [NOTE.C5, 1.0],
+    [NOTE.D5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 0.5], [NOTE.B4, 0.5],
+    [NOTE.C5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 0.5], [NOTE.B4, 1.0],
+    [NOTE.G4, 0.5], [NOTE.G4, 0.5], [NOTE.A4, 0.5], [NOTE.B4, 0.5],
+    [NOTE.C5, 1.5], [0, 0.4]
+  ];
+
+  const UNIT = 0.30; /* seconds per melody unit */
+
+  let audioCtx = null;
+  let masterGain = null;
+  let delayNode = null;
+  let audioStarted = false;
+  let isMuted = false;
+  let schedulerId = null;
+  let nextNoteTime = 0;
+  let noteStep = 0;
+
+  function initAudio(){
+    if(audioCtx) return true;
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return false;
+
+      audioCtx = new AC();
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.0001;
+      masterGain.connect(audioCtx.destination);
+
+      delayNode = audioCtx.createDelay(1.0);
+      delayNode.delayTime.value = 0.36;
+
+      const feedback = audioCtx.createGain();
+      feedback.gain.value = 0.32;
+
+      const wet = audioCtx.createGain();
+      wet.gain.value = 0.42;
+
+      delayNode.connect(feedback);
+      feedback.connect(delayNode);
+      delayNode.connect(wet);
+      wet.connect(masterGain);
+
+      nextNoteTime = audioCtx.currentTime + 0.12;
+      noteStep = 0;
+
+      schedulerId = setInterval(scheduler, 110);
+
+      return true;
+    } catch(e){
+      return false;
+    }
+  }
+
+  function playTone(freq, time, dur, vel){
+    if(!audioCtx) return;
+
+    const o1 = audioCtx.createOscillator();
+    o1.type = 'triangle';
+    o1.frequency.setValueAtTime(freq, time);
+
+    const g1 = audioCtx.createGain();
+    g1.gain.setValueAtTime(0.0001, time);
+    g1.gain.exponentialRampToValueAtTime(Math.max(vel, 0.0002), time + 0.016);
+    g1.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+
+    o1.connect(g1);
+    g1.connect(masterGain);
+    g1.connect(delayNode);
+
+    o1.start(time);
+    o1.stop(time + dur + 0.12);
+
+    const o2 = audioCtx.createOscillator();
+    o2.type = 'sine';
+    o2.frequency.setValueAtTime(freq * 2, time);
+
+    const g2 = audioCtx.createGain();
+    g2.gain.setValueAtTime(0.0001, time);
+    g2.gain.exponentialRampToValueAtTime(Math.max(vel * 0.34, 0.0002), time + 0.012);
+    g2.gain.exponentialRampToValueAtTime(0.0001, time + dur * 0.6);
+
+    o2.connect(g2);
+    g2.connect(masterGain);
+    g2.connect(delayNode);
+
+    o2.start(time);
+    o2.stop(time + dur * 0.6 + 0.12);
+  }
+
+  function scheduler(){
+    if(!audioCtx || audioCtx.state !== 'running') return;
+
+    const ahead = 0.42;
+
+    while(nextNoteTime < audioCtx.currentTime + ahead){
+      const item = HNY[noteStep % HNY.length];
+      const freq = item[0];
+      const dur = item[1];
+
+      if(freq > 0){
+        const soundDur = Math.max(0.85, dur * UNIT * 2.6);
+        const vel = 0.1 + ((noteStep % 4 === 0) ? 0.04 : 0);
+
+        playTone(freq, nextNoteTime, soundDur, vel);
+
+        if(noteStep % 4 === 0){
+          playTone(freq / 2, nextNoteTime, soundDur * 1.8, 0.05);
+        }
+        if(noteStep % 8 === 4){
+          playTone(freq * 2, nextNoteTime + 0.12, soundDur * 0.8, 0.026);
+        }
+      }
+
+      nextNoteTime += dur * UNIT;
+      noteStep++;
+    }
+  }
+
+  function applyVolume(){
+    if(!audioCtx || !masterGain) return;
+    const now = audioCtx.currentTime;
+    const target = isMuted ? 0.0001 : 0.16;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setTargetAtTime(target, now, 0.14);
+  }
+
+  function startAudio(){
+    if(!initAudio()) return;
+    if(!audioCtx) return;
+
+    if(audioCtx.state === 'suspended'){
+      audioCtx.resume().catch(function(){});
+    }
+
+    if(!audioStarted){
+      audioStarted = true;
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(0.0001, now);
+      masterGain.gain.exponentialRampToValueAtTime(
+        isMuted ? 0.0001 : 0.16,
+        now + 3.0
+      );
+    } else {
+      applyVolume();
+    }
+  }
+
+  /* ---------- Firecracker synthesis (“thaa thaa”) ---------- */
+  let noiseBuffer = null;
+
+  function getNoiseBuffer(){
+    if(noiseBuffer) return noiseBuffer;
+    if(!audioCtx) return null;
+    const len = Math.floor(audioCtx.sampleRate * 1.4);
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for(let i = 0; i < len; i++){
+      data[i] = Math.random() * 2 - 1;
+    }
+    noiseBuffer = buf;
+    return buf;
+  }
+
+  function firecrackerBurst(time, gainVal){
+    if(!audioCtx) return;
+    const buf = getNoiseBuffer();
+    if(!buf) return;
+
+    /* --- sharp “thaa” crack --- */
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+
+    const bp = audioCtx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 700 + Math.random() * 1400;
+    bp.Q.value = 0.7;
+
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 350;
+
+    const g = audioCtx.createGain();
+    const peak = Math.max(0.05, (gainVal || 0.5) * (0.75 + Math.random() * 0.5));
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(peak, time + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.26 + Math.random() * 0.16);
+
+    src.connect(bp);
+    bp.connect(hp);
+    hp.connect(g);
+    g.connect(masterGain);
+
+    const offset = Math.random() * 0.7;
+    src.start(time, offset);
+    src.stop(time + 0.7);
+
+    /* --- low thump: the body of “thaa” --- */
+    const o = audioCtx.createOscillator();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(170, time);
+    o.frequency.exponentialRampToValueAtTime(42, time + 0.15);
+
+    const og = audioCtx.createGain();
+    og.gain.setValueAtTime(0.0001, time);
+    og.gain.exponentialRampToValueAtTime(peak * 0.85, time + 0.01);
+    og.gain.exponentialRampToValueAtTime(0.0001, time + 0.22);
+
+    o.connect(og);
+    og.connect(masterGain);
+    o.start(time);
+    o.stop(time + 0.3);
+
+    /* --- tiny crackle tail --- */
+    const csrc = audioCtx.createBufferSource();
+    csrc.buffer = buf;
+
+    const chp = audioCtx.createBiquadFilter();
+    chp.type = 'highpass';
+    chp.frequency.value = 2500;
+
+    const cg = audioCtx.createGain();
+    cg.gain.setValueAtTime(0.0001, time + 0.02);
+    cg.gain.exponentialRampToValueAtTime(peak * 0.25, time + 0.04);
+    cg.gain.exponentialRampToValueAtTime(0.0001, time + 0.18);
+
+    csrc.connect(chp);
+    chp.connect(cg);
+    cg.connect(masterGain);
+    csrc.start(time + 0.02, Math.random() * 0.7);
+    csrc.stop(time + 0.3);
+  }
+
+  function playFirecrackers(){
+    if(!audioCtx) return;
+    if(audioCtx.state === 'suspended'){
+      audioCtx.resume().catch(function(){});
+    }
+
+    const base = audioCtx.currentTime + 0.06;
+    const times = [0, 0.14, 0.27, 0.42, 0.56, 0.70, 0.86, 1.00, 1.16, 1.32, 1.50, 1.70, 1.92, 2.16, 2.42];
+
+    for(let i = 0; i < times.length; i++){
+      firecrackerBurst(base + times[i], 0.58 - i * 0.012);
+    }
+  }
+
+  /* ==========================================================
+     STAGE NAVIGATION
+     ========================================================== */
+  const stages = Array.prototype.slice.call(document.querySelectorAll('.stage'));
+  const progressFill = document.getElementById('progressFill');
+  const progressLabel = document.getElementById('progressLabel');
+  const backBtn = document.getElementById('backBtn');
+  const muteBtn = document.getElementById('muteBtn');
+
+  const TOTAL_STAGES = 7;
+
+  function goTo(n){
+    if(n < 1 || n > TOTAL_STAGES) return;
+    currentStage = n;
+
+    for(let i = 0; i < stages.length; i++){
+      const s = stages[i];
+      const num = parseInt(s.getAttribute('data-stage'), 10);
+      if(num === n){
+        s.classList.add('active');
+        s.scrollTop = 0;
+      } else {
+        s.classList.remove('active');
+      }
+    }
+
+    progressFill.style.width = (n / TOTAL_STAGES * 100).toFixed(2) + '%';
+    progressLabel.textContent = pad2(n) + ' / ' + pad2(TOTAL_STAGES);
+
+    if(n === 1){
+      backBtn.classList.remove('on');
+    } else {
+      backBtn.classList.add('on');
+    }
+  }
+
+  function pad2(x){
+    return (x < 10 ? '0' : '') + x;
+  }
+
+  backBtn.addEventListener('click', function(){
+    if(currentStage > 1) goTo(currentStage - 1);
+  });
+
+  /* ==========================================================
+     MUTE TOGGLE
+     ========================================================== */
+  function updateMuteIcon(){
+    if(isMuted){
+      muteBtn.classList.add('muted');
+      muteBtn.setAttribute('aria-label', 'Unmute ambient sound');
+    } else {
+      muteBtn.classList.remove('muted');
+      muteBtn.setAttribute('aria-label', 'Mute ambient sound');
+    }
+  }
+
+  muteBtn.addEventListener('click', function(){
+    if(!audioCtx) initAudio();
+
+    isMuted = !isMuted;
+
+    if(audioCtx){
+      if(!isMuted && audioCtx.state === 'suspended'){
+        audioCtx.resume().catch(function(){});
+      }
+      applyVolume();
+    }
+
+    updateMuteIcon();
+  });
+
+  /* ==========================================================
+     STAGE 1 — ENTER
+     ========================================================== */
+  const enterBtn = document.getElementById('enterBtn');
+  const sealEl = document.getElementById('seal');
+
+  enterBtn.addEventListener('click', function(){
+    sealEl.classList.remove('pulse');
+    void sealEl.offsetWidth;
+    sealEl.classList.add('pulse');
+
+    const rect = sealEl.getBoundingClientRect();
+    spawnSparksFromRect(rect, 34, '#e8c87d');
+
+    /* a soft secondary ring of sparks */
+    setTimeout(function(){
+      spawnSparksFromRect(rect, 16, '#f8f4ea');
+    }, 130);
+
+    startAudio();
+
+    setTimeout(function(){
+      goTo(2);
+    }, 520);
+  });
+
+  sealEl.addEventListener('click', function(){
+    const rect = sealEl.getBoundingClientRect();
+    spawnSparksFromRect(rect, 18, '#e8c87d');
+    sealEl.classList.remove('pulse');
+    void sealEl.offsetWidth;
+    sealEl.classList.add('pulse');
+  });
+
+  /* ==========================================================
+     STAGE 2 — WALLS
+     ========================================================== */
+  const wallEls = Array.prototype.slice.call(document.querySelectorAll('.wall'));
+  const wallMessage = document.getElementById('wallMessage');
+  const wallContinue = document.getElementById('wallContinue');
+  let wallsOpened = 0;
+
+  wallEls.forEach(function(wall){
+    wall.addEventListener('click', function(){
+      if(wall.classList.contains('open')) return;
+
+      wall.classList.add('open');
+      wallsOpened++;
+
+      const rect = wall.getBoundingClientRect();
+      spawnSparksFromRect(rect, 14, '#e8c87d');
+
+      if(wallsOpened >= 3){
+        setTimeout(function(){
+          wallMessage.classList.add('show');
+          wallContinue.classList.add('show');
+        }, 420);
+      }
+    });
+  });
+
+  wallContinue.addEventListener('click', function(){
+    goTo(3);
+  });
+
+  /* ==========================================================
+     STAGE 3 — SWAN LAKE
+     ========================================================== */
+  const lakeFrame = document.getElementById('lakeFrame');
+  const lakeReveal = document.getElementById('lakeReveal');
+  const lakeContinue = document.getElementById('lakeContinue');
+  let lakeLit = false;
+
+  function rippleAt(clientX, clientY){
+    spawnRipple(clientX, clientY);
+
+    setTimeout(function(){
+      spawnRipple(clientX + rand(-26, 26), clientY + rand(-10, 12));
+    }, 160);
+
+    setTimeout(function(){
+      spawnRipple(clientX + rand(-44, 44), clientY + rand(-16, 16));
+    }, 330);
+  }
+
+  function activateLake(clientX, clientY){
+    rippleAt(clientX, clientY);
+
+    if(!lakeLit){
+      lakeLit = true;
+      lakeReveal.classList.add('show');
+      lakeContinue.classList.add('show');
+
+      const rect = lakeFrame.getBoundingClientRect();
+      spawnSparksFromRect(rect, 14, '#8dd5cf');
+    }
+  }
+
+  lakeFrame.addEventListener('click', function(e){
+    activateLake(e.clientX, e.clientY);
+  });
+
+  lakeFrame.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      const rect = lakeFrame.getBoundingClientRect();
+      activateLake(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    }
+  });
+
+  lakeContinue.addEventListener('click', function(){
+    goTo(4);
+  });
+
+  /* ==========================================================
+     STAGE 4 — JEWEL CARDS
+     ========================================================== */
+  const jewelEls = Array.prototype.slice.call(document.querySelectorAll('.jewel'));
+  const jewelContinue = document.getElementById('jewelContinue');
+  let jewelsOpened = 0;
+
+  jewelEls.forEach(function(jewel){
+    jewel.addEventListener('click', function(){
+      if(jewel.classList.contains('open')) return;
+
+      jewel.classList.add('open');
+      jewelsOpened++;
+
+      const rect = jewel.getBoundingClientRect();
+      spawnSparksFromRect(rect, 14, '#e8c87d');
+
+      if(jewelsOpened >= 3){
+        setTimeout(function(){
+          jewelContinue.classList.add('show');
+        }, 420);
+      }
+    });
+  });
+
+  jewelContinue.addEventListener('click', function(){
+    goTo(5);
+  });
+
+  /* ==========================================================
+     STAGE 5 — MEDALLIONS
+     ========================================================== */
+  const medEls = Array.prototype.slice.call(document.querySelectorAll('.medallion'));
+  const medContinue = document.getElementById('medContinue');
+  let medsOpened = 0;
+
+  medEls.forEach(function(med){
+    med.addEventListener('click', function(){
+      if(med.classList.contains('open')) return;
+
+      med.classList.add('open');
+      medsOpened++;
+
+      const fill = med.querySelector('.med-fill');
+      const tag = med.querySelector('.med-tag');
+
+      if(fill) fill.style.width = '100%';
+      if(tag) tag.textContent = '100% Rare';
+
+      const rect = med.getBoundingClientRect();
+      spawnSparksFromRect(rect, 12, '#e8c87d');
+
+      if(medsOpened >= 2){
+        setTimeout(function(){
+          medContinue.classList.add('show');
+        }, 460);
+      }
+    });
+  });
+
+  medContinue.addEventListener('click', function(){
+    goTo(6);
+  });
+
+  /* ==========================================================
+     STAGE 6 — SECRET NOTES
+     ========================================================== */
+  const NOTES = {
+    1: {
+      title: 'My Honest Flex',
+      text: 'People brag about money, cars, status. Me? My biggest flex is simply that someone like Hoor actually chose to be in my life. MashaAllah, I seriously must\u2019ve made some crazy good dua.'
+    },
+    2: {
+      title: 'Zero Competition',
+      text: 'Just in case nobody reminded you today: your mind, your grace, your patience, the way you speak \u2014 zero competition. Not even close. I\u2019d pick you in every crowd, every timeline, every lifetime.'
+    },
+    3: {
+      title: 'How Crazy I Am',
+      text: 'Funny how one guy who never cared about anyone\u2019s replies now smiles at his phone the second your name pops up. Haan, maan liya \u2014 I\u2019m completely gone for you, Hoor.'
+    }
+  };
+
+  const sealBtns = Array.prototype.slice.call(document.querySelectorAll('.seal-btn'));
+  const noteCard = document.getElementById('noteCard');
+  const noteTitle = document.getElementById('noteTitle');
+  const noteText = document.getElementById('noteText');
+  const noteContinue = document.getElementById('noteContinue');
+  const nudge = document.getElementById('nudge');
+
+  let notesOpened = 0;
+
+  sealBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const n = parseInt(btn.getAttribute('data-note'), 10);
+      const note = NOTES[n];
+      if(!note) return;
+
+      const isNew = !btn.classList.contains('opened');
+
+      if(isNew){
+        btn.classList.add('opened');
+        notesOpened++;
+      }
+
+      /* show the note */
+      noteCard.classList.remove('show');
+      void noteCard.offsetWidth;
+
+      noteTitle.textContent = note.title;
+      noteText.textContent = note.text;
+      noteCard.classList.add('show');
+
+      const rect = btn.getBoundingClientRect();
+      spawnSparksFromRect(rect, 12, '#e8c87d');
+
+      if(notesOpened >= 1){
+        noteContinue.classList.add('show');
+      }
+
+      if(notesOpened >= 3){
+        nudge.classList.add('gone');
+      }
+    });
+  });
+
+  noteContinue.addEventListener('click', function(){
+    goTo(7);
+  });
+
+  /* ==========================================================
+     STAGE 7 — FINALE
+     ========================================================== */
+  const sealBtn = document.getElementById('sealBtn');
+  const keepsake = document.getElementById('keepsake');
+  const replayBtn = document.getElementById('replayBtn');
+
+  let sealed = false;
+
+  sealBtn.addEventListener('click', function(){
+    if(sealed) return;
+    sealed = true;
+
+    /* real firecracker “thaa thaa” sound */
+    playFirecrackers();
+
+    /* burst */
+    const rect = sealBtn.getBoundingClientRect();
+    spawnSparksFromRect(rect, 40, '#e8c87d');
+
+    const cx = W / 2;
+    const cy = H * 0.42;
+
+    setTimeout(function(){ launchFirework(cx - 90, cy); }, 60);
+    setTimeout(function(){ launchFirework(cx + 90, cy - 40); }, 220);
+    setTimeout(function(){ launchFirework(cx, cy - 90); }, 400);
+    setTimeout(function(){ launchFirework(cx - 40, cy + 60); }, 600);
+    setTimeout(function(){ launchFirework(cx + 60, cy + 40); }, 780);
+
+    setTimeout(function(){
+      spawnSparks(cx, cy, 46, '#f8f4ea');
+    }, 300);
+
+    /* reveal keepsake */
+    setTimeout(function(){
+      keepsake.classList.add('show');
+    }, 360);
+
+    setTimeout(function(){
+      replayBtn.classList.add('show');
+    }, 900);
+
+    /* scroll to keepsake */
+    setTimeout(function(){
+      const activeStage = document.querySelector('.stage.active');
+      if(activeStage){
+        const top = keepsake.offsetTop - 90;
+        activeStage.scrollTo({
+          top: Math.max(0, top),
+          behavior: 'smooth'
+        });
+      }
+    }, 700);
+  });
+
+  /* ==========================================================
+     REPLAY / FULL RESET
+     ========================================================== */
+  function resetAll(){
+    /* stage 2 */
+    wallsOpened = 0;
+    wallEls.forEach(function(w){ w.classList.remove('open'); });
+    wallMessage.classList.remove('show');
+    wallContinue.classList.remove('show');
+
+    /* stage 3 */
+    lakeLit = false;
+    lakeReveal.classList.remove('show');
+    lakeContinue.classList.remove('show');
+
+    /* stage 4 */
+    jewelsOpened = 0;
+    jewelEls.forEach(function(j){ j.classList.remove('open'); });
+    jewelContinue.classList.remove('show');
+
+    /* stage 5 */
+    medsOpened = 0;
+    medEls.forEach(function(m){
+      m.classList.remove('open');
+      const fill = m.querySelector('.med-fill');
+      const tag = m.querySelector('.med-tag');
+      if(fill) fill.style.width = '0%';
+      if(tag) tag.textContent = 'Tap to lock';
+    });
+    medContinue.classList.remove('show');
+
+    /* stage 6 */
+    notesOpened = 0;
+    sealBtns.forEach(function(b){ b.classList.remove('opened'); });
+    noteCard.classList.remove('show');
+    noteContinue.classList.remove('show');
+    nudge.classList.remove('gone');
+
+    /* stage 7 */
+    sealed = false;
+    keepsake.classList.remove('show');
+    replayBtn.classList.remove('show');
+
+    /* clear canvas effects */
+    ripples.length = 0;
+    sparks.length = 0;
+    fireworks.length = 0;
+
+    /* reset scroll */
+    stages.forEach(function(s){ s.scrollTop = 0; });
+
+    goTo(1);
+  }
+
+  replayBtn.addEventListener('click', function(){
+    resetAll();
+    /* gentle re-entry sparkle */
+    const rect = sealEl.getBoundingClientRect();
+    setTimeout(function(){
+      spawnSparksFromRect(rect, 16, '#e8c87d');
+    }, 420);
+  });
+
+  /* ==========================================================
+     INIT
+     ========================================================== */
+  goTo(1);
+  updateMuteIcon();
+
+  /* Prevent accidental double-tap zoom on controls */
+  document.addEventListener('dblclick', function(e){
+    if(e.target && e.target.closest && e.target.closest('button')){
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  /* Keep canvas aligned when iOS toolbar shows/hides */
+  window.addEventListener('scroll', function(){
+    if(window.scrollY !== 0) window.scrollTo(0, 0);
+  }, { passive: true });
+
+})();
+</script>
+
+</body>
+</html>
